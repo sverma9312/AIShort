@@ -79,7 +79,12 @@ function Link({
 }) {
   return (
     <Pressable
-      onPress={() => void WebBrowser.openBrowserAsync(url)}
+      onPress={() =>
+        void WebBrowser.openBrowserAsync(url, {
+          dismissButtonStyle: 'close',
+          enableBarCollapsing: true,
+        })
+      }
       accessibilityRole="link"
       style={[styles.row, { borderBottomColor }]}
     >
