@@ -187,6 +187,32 @@ export default function SettingsScreen() {
         </View>
       </Section>
 
+      <Section title="FOLLOW US" mutedColor={theme.muted} cardColor={theme.card}>
+        <View style={styles.socialRow}>
+          <Text style={[styles.socialText, { color: theme.text }]}>Follow us on social media</Text>
+          <View style={styles.socialIcons}>
+            <Pressable
+              onPress={() => void openSocial('instagram')}
+              style={[styles.socialButton, { backgroundColor: theme.chip }]}
+              accessibilityRole="link"
+              accessibilityLabel="Follow AIShort on Instagram"
+              testID="social-instagram"
+            >
+              <Ionicons name="logo-instagram" size={20} color="#E1306C" />
+            </Pressable>
+            <Pressable
+              onPress={() => void openSocial('youtube')}
+              style={[styles.socialButton, { backgroundColor: theme.chip }]}
+              accessibilityRole="link"
+              accessibilityLabel="Follow AIShort on YouTube Shorts"
+              testID="social-youtube"
+            >
+              <Ionicons name="logo-youtube" size={20} color="#FF0000" />
+            </Pressable>
+          </View>
+        </View>
+      </Section>
+
       <Section title="CATEGORIES IN YOUR FEED" mutedColor={theme.muted} cardColor={theme.card}>
         {ALL_CATEGORIES.map((category) => (
           <Row
@@ -293,32 +319,6 @@ export default function SettingsScreen() {
           <Text style={[styles.label, { color: theme.accent }]}>Support & feedback</Text>
           <Ionicons name="chatbubble-ellipses-outline" size={18} color={theme.accent} />
         </Pressable>
-      </Section>
-
-      <Section title="FOLLOW US" mutedColor={theme.muted} cardColor={theme.card}>
-        <View style={styles.socialRow}>
-          <Text style={[styles.socialText, { color: theme.text }]}>Follow us on social media</Text>
-          <View style={styles.socialIcons}>
-            <Pressable
-              onPress={() => void openSocial('instagram')}
-              style={[styles.socialButton, { backgroundColor: theme.chip }]}
-              accessibilityRole="link"
-              accessibilityLabel="Follow AIShort on Instagram"
-              testID="social-instagram"
-            >
-              <Ionicons name="logo-instagram" size={20} color="#E1306C" />
-            </Pressable>
-            <Pressable
-              onPress={() => void openSocial('youtube')}
-              style={[styles.socialButton, { backgroundColor: theme.chip }]}
-              accessibilityRole="link"
-              accessibilityLabel="Follow AIShort on YouTube Shorts"
-              testID="social-youtube"
-            >
-              <Ionicons name="logo-youtube" size={20} color="#FF0000" />
-            </Pressable>
-          </View>
-        </View>
       </Section>
 
       <Text style={[styles.footer, { color: theme.muted }]}>

@@ -274,6 +274,31 @@ main.static-page footer {
   display: block;
 }
 
+.theme-dropdown-divider {
+  height: 1px;
+  background: var(--border);
+  margin: 0.45rem 0.6rem;
+}
+
+.theme-dropdown-social {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.35rem 0.6rem 0.2rem;
+}
+
+.theme-dropdown-social-label {
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--muted);
+}
+
+.theme-dropdown-social-btns {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
 @keyframes themeMenuFade {
   from {
     opacity: 0;
