@@ -1,15 +1,5 @@
 import React from 'react';
-import {
-  Alert,
-  Linking,
-  Modal,
-  Platform,
-  Pressable,
-  ScrollView,
-  StyleSheet,
-  Text,
-  View,
-} from 'react-native';
+import { Alert, Linking, Modal, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { Ionicons } from '@expo/vector-icons';
 import { config } from '@/lib/config';
@@ -104,9 +94,9 @@ export function PrivacyModal({ visible, onClose }: PrivacyModalProps) {
             </Text>
             <Text style={[styles.paragraph, { color: theme.muted }]}>
               If you allow notifications, your device's push token and platform (iOS or Android) are
-              stored in our database so we can deliver top-story alerts (max 2 a day). The token does
-              not identify you. Tokens that stop working are removed automatically. You can disable
-              notifications at any time in the app or your device settings.
+              stored in our database so we can deliver top-story alerts (max 2 a day). The token
+              does not identify you. Tokens that stop working are removed automatically. You can
+              disable notifications at any time in the app or your device settings.
             </Text>
           </View>
 
@@ -115,9 +105,9 @@ export function PrivacyModal({ visible, onClose }: PrivacyModalProps) {
               Crash reports and usage analytics (optional)
             </Text>
             <Text style={[styles.paragraph, { color: theme.muted }]}>
-              To fix crashes and improve performance, anonymous diagnostic events may be collected via
-              Sentry and PostHog. These never contain personal names, contacts or advertising IDs.
-              You can turn this off at any time in Settings.
+              To fix crashes and improve performance, anonymous diagnostic events may be collected
+              via Sentry and PostHog. These never contain personal names, contacts or advertising
+              IDs. You can turn this off at any time in Settings.
             </Text>
           </View>
 
@@ -125,8 +115,8 @@ export function PrivacyModal({ visible, onClose }: PrivacyModalProps) {
             <Text style={[styles.sectionHeading, { color: theme.text }]}>News content & links</Text>
             <Text style={[styles.paragraph, { color: theme.muted }]}>
               The app downloads the news feed from our secure servers. Tapping &quot;Read full
-              story&quot; opens the original publisher&apos;s article in your browser, subject to the
-              publisher&apos;s own privacy terms.
+              story&quot; opens the original publisher&apos;s article in your browser, subject to
+              the publisher&apos;s own privacy terms.
             </Text>
           </View>
 
@@ -140,7 +130,9 @@ export function PrivacyModal({ visible, onClose }: PrivacyModalProps) {
           </View>
 
           <View style={[styles.card, { backgroundColor: theme.card }]}>
-            <Text style={[styles.sectionHeading, { color: theme.text }]}>Children&apos;s privacy</Text>
+            <Text style={[styles.sectionHeading, { color: theme.text }]}>
+              Children&apos;s privacy
+            </Text>
             <Text style={[styles.paragraph, { color: theme.muted }]}>
               AIShort is not directed at children under 13 and does not knowingly collect personal
               data from children.

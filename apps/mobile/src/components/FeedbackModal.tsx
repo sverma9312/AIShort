@@ -161,14 +161,14 @@ export function FeedbackModal({ visible, onClose }: FeedbackModalProps) {
       clearTimeout(timeoutId);
 
       if (!response.ok) {
-        const errData = await response.json().catch(() => ({}));
-        throw new Error(errData?.error || `Server responded with ${response.status}`);
+        const errData = (await response.json().catch(() => ({}))) as { error?: string };
+        throw new Error(errData.error || `Server responded with ${response.status}`);
       }
 
       setSubmitted(true);
-    } catch (err: any) {
+    } catch (err: unknown) {
       clearTimeout(timeoutId);
-      const isAbort = err?.name === 'AbortError';
+      const isAbort = err instanceof Error && err.name === 'AbortError';
       const msg = isAbort
         ? 'Submission timed out. Please check your internet connection or use email.'
         : 'Unable to submit feedback online. You can try again or use email.';

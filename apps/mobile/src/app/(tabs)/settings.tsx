@@ -5,10 +5,8 @@ import { Ionicons } from '@expo/vector-icons';
 import { FeedbackModal } from '@/components/FeedbackModal';
 import { PrivacyModal } from '@/components/PrivacyModal';
 import { ALL_CATEGORIES, CATEGORY_LABELS } from '@/lib/categories';
-import { config } from '@/lib/config';
 import { useFeed } from '@/lib/feed';
 import {
-  isPushAvailable,
   registerForPushNotifications,
   syncTopStoryNotifications,
   unregisterFromPushNotifications,

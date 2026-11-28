@@ -1,5 +1,4 @@
 import type { Card } from '@aishort/shared';
-import * as Notifications from 'expo-notifications';
 import { memoryStorage, STORAGE_KEYS, writeJson } from '../../lib/storage';
 import { cardIdFromNotification, savePushToken, syncTopStoryNotifications } from '../push';
 

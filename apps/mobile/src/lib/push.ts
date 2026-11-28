@@ -1,6 +1,5 @@
 import type { Card } from '@aishort/shared';
 import Constants from 'expo-constants';
-import * as Device from 'expo-device';
 import * as Notifications from 'expo-notifications';
 import { Platform } from 'react-native';
 import { z } from 'zod';
@@ -212,10 +211,7 @@ export async function syncTopStoryNotifications(
         data: { cardId: candidate.id },
         sound: true,
       },
-      trigger:
-        Platform.OS === 'android'
-          ? ({ channelId: TOP_STORIES_CHANNEL } as Notifications.NotificationTriggerInput)
-          : null,
+      trigger: Platform.OS === 'android' ? { channelId: TOP_STORIES_CHANNEL } : null,
     });
 
     // 7. Persist notification state

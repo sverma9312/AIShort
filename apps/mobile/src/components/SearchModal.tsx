@@ -15,7 +15,6 @@ import {
   View,
 } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
-import { CATEGORY_LABELS } from '@/lib/categories';
 import { useTheme } from '@/lib/theme';
 import { relativeTime } from '@/lib/time';
 
@@ -50,7 +49,7 @@ function HighlightedText({
   text,
   query,
   textColor,
-  accentColor,
+  accentColor: _accentColor,
 }: {
   text: string;
   query: string;
@@ -307,11 +306,7 @@ export function SearchModal({ visible, onClose, cards, onSelectCard }: SearchMod
                         resizeMode="cover"
                       />
                     ) : (
-                      <Ionicons
-                        name={icon as keyof typeof Ionicons.glyphMap}
-                        size={22}
-                        color={theme.accent}
-                      />
+                      <Ionicons name={icon} size={22} color={theme.accent} />
                     )}
                   </View>
 
