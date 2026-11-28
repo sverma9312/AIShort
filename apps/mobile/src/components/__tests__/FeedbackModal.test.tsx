@@ -60,7 +60,9 @@ describe('FeedbackModal', () => {
     // External email apps should never be opened
     expect(linkingSpy).not.toHaveBeenCalled();
     // In-app success screen rendered
-    expect(getByTestId('feedback-modal-success')).toBeTruthy();
+    await waitFor(() => {
+      expect(getByTestId('feedback-modal-success')).toBeTruthy();
+    });
   });
 
   it('displays error banner if API returns failure and allows voluntary mail fallback', async () => {
