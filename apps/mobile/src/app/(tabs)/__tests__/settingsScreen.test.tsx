@@ -106,7 +106,7 @@ describe('SettingsScreen - Social Media Links', () => {
     fireEvent.press(ytBtn);
 
     await waitFor(() => {
-      expect(openSpy).toHaveBeenCalledWith('https://www.youtube.com/@aishortapp');
+      expect(openSpy).toHaveBeenCalledWith('https://www.youtube.com/@ainewsinshortdaily');
     });
   });
 });

@@ -1,4 +1,4 @@
-const CACHE_NAME = 'aishort-v7';
+const CACHE_NAME = 'aishort-v8';
 const STATIC_ASSETS = [
   './',
   './index.html',
