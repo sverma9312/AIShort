@@ -1,10 +1,20 @@
 import Constants from 'expo-constants';
 import { useState, type ReactNode } from 'react';
-import { Alert, Pressable, ScrollView, StyleSheet, Switch, Text, View } from 'react-native';
+import {
+  Alert,
+  Linking,
+  Pressable,
+  ScrollView,
+  StyleSheet,
+  Switch,
+  Text,
+  View,
+} from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
 import { FeedbackModal } from '@/components/FeedbackModal';
 import { PrivacyModal } from '@/components/PrivacyModal';
 import { ALL_CATEGORIES, CATEGORY_LABELS } from '@/lib/categories';
+import { config } from '@/lib/config';
 import { useFeed } from '@/lib/feed';
 import {
   registerForPushNotifications,
@@ -72,6 +82,26 @@ export default function SettingsScreen() {
   const [feedbackVisible, setFeedbackVisible] = useState(false);
   const [privacyVisible, setPrivacyVisible] = useState(false);
   const [updatingNotifications, setUpdatingNotifications] = useState(false);
+
+  const openSocial = async (platform: 'instagram' | 'youtube') => {
+    if (platform === 'instagram') {
+      const appUrl = 'instagram://user?username=aishortapp';
+      const canOpen = await Linking.canOpenURL(appUrl).catch(() => false);
+      if (canOpen) {
+        await Linking.openURL(appUrl).catch(() => Linking.openURL(config.instagramUrl));
+      } else {
+        await Linking.openURL(config.instagramUrl);
+      }
+    } else {
+      const appUrl = 'vnd.youtube://www.youtube.com/@aishortapp';
+      const canOpen = await Linking.canOpenURL(appUrl).catch(() => false);
+      if (canOpen) {
+        await Linking.openURL(appUrl).catch(() => Linking.openURL(config.youtubeUrl));
+      } else {
+        await Linking.openURL(config.youtubeUrl);
+      }
+    }
+  };
 
   const setNotifications = async (on: boolean) => {
     if (updatingNotifications) return;
@@ -265,6 +295,32 @@ export default function SettingsScreen() {
         </Pressable>
       </Section>
 
+      <Section title="FOLLOW US" mutedColor={theme.muted} cardColor={theme.card}>
+        <View style={styles.socialRow}>
+          <Text style={[styles.socialText, { color: theme.text }]}>Follow us on social media</Text>
+          <View style={styles.socialIcons}>
+            <Pressable
+              onPress={() => void openSocial('instagram')}
+              style={[styles.socialButton, { backgroundColor: theme.chip }]}
+              accessibilityRole="link"
+              accessibilityLabel="Follow AIShort on Instagram"
+              testID="social-instagram"
+            >
+              <Ionicons name="logo-instagram" size={20} color="#E1306C" />
+            </Pressable>
+            <Pressable
+              onPress={() => void openSocial('youtube')}
+              style={[styles.socialButton, { backgroundColor: theme.chip }]}
+              accessibilityRole="link"
+              accessibilityLabel="Follow AIShort on YouTube Shorts"
+              testID="social-youtube"
+            >
+              <Ionicons name="logo-youtube" size={20} color="#FF0000" />
+            </Pressable>
+          </View>
+        </View>
+      </Section>
+
       <Text style={[styles.footer, { color: theme.muted }]}>
         Version {Constants.expoConfig?.version ?? '?'}
         {checkedAt ? ` · Feed checked ${relativeTime(checkedAt)}` : ''}
@@ -294,4 +350,27 @@ const styles = StyleSheet.create({
   segmented: { flexDirection: 'row', gap: 6, padding: 8 },
   segment: { flex: 1, alignItems: 'center', paddingVertical: 10, borderRadius: 8 },
   footer: { fontSize: 12, lineHeight: 18, textAlign: 'center', marginTop: 8 },
+  socialRow: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'space-between',
+    paddingHorizontal: 16,
+    paddingVertical: 12,
+  },
+  socialText: {
+    fontSize: 15,
+    fontWeight: '500',
+  },
+  socialIcons: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 12,
+  },
+  socialButton: {
+    width: 38,
+    height: 38,
+    borderRadius: 19,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
 });

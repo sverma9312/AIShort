@@ -3,6 +3,8 @@ import { FEED_PATHS, feedUrl } from '@aishort/shared';
 const DEFAULT_FEED_BASE_URL = 'https://aishort.nextai-apps.com';
 const FALLBACK_FEED_BASE_URL = 'https://sverma9312.github.io/AIShort';
 const DEFAULT_SUPPORT_EMAIL = 'contact@nextai-apps.com';
+const DEFAULT_INSTAGRAM_URL = 'https://www.instagram.com/aishortapp';
+const DEFAULT_YOUTUBE_URL = 'https://www.youtube.com/@aishortapp';
 const DEFAULT_SUPABASE_URL = 'https://njfugubxpmpmhhcxmwmg.supabase.co';
 const DEFAULT_SUPABASE_ANON_KEY =
   'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Im5qZnVndWJ4cG1wbWhoY3htd21nIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTM1MTY0MTYsImV4cCI6MjEwOTA5MjQxNn0.E3ObRtMC-yUc4gMxFiaxHwl6Y7aUYBbB3crC6JDCF60';
@@ -30,6 +32,8 @@ export const config = {
   privacyUrl: feedUrl(primary, 'privacy/'),
   supportUrl: feedUrl(primary, 'support/'),
   supportEmail: optional(process.env.EXPO_PUBLIC_SUPPORT_EMAIL) ?? DEFAULT_SUPPORT_EMAIL,
+  instagramUrl: optional(process.env.EXPO_PUBLIC_INSTAGRAM_URL) ?? DEFAULT_INSTAGRAM_URL,
+  youtubeUrl: optional(process.env.EXPO_PUBLIC_YOUTUBE_URL) ?? DEFAULT_YOUTUBE_URL,
   feedbackApiUrl:
     optional(process.env.EXPO_PUBLIC_FEEDBACK_API_URL) ?? 'https://nextai-apps.com/api/feedback',
   metaPath: FEED_PATHS.meta,
