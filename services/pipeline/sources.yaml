@@ -182,6 +182,13 @@ sources:
     categoryHint: research
 
   # --- High-signal AI newsletters & publications ---
+  - id: the-rundown-ai
+    name: The Rundown AI
+    kind: rss
+    url: https://www.therundown.ai/feed
+    weight: 8
+    aiFocused: true
+
   - id: import-ai
     name: Import AI
     kind: rss

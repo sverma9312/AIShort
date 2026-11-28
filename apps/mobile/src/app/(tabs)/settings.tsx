@@ -1,9 +1,9 @@
 import Constants from 'expo-constants';
-import * as WebBrowser from 'expo-web-browser';
 import { useState, type ReactNode } from 'react';
 import { Alert, Pressable, ScrollView, StyleSheet, Switch, Text, View } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
 import { FeedbackModal } from '@/components/FeedbackModal';
+import { PrivacyModal } from '@/components/PrivacyModal';
 import { ALL_CATEGORIES, CATEGORY_LABELS } from '@/lib/categories';
 import { config } from '@/lib/config';
 import { useFeed } from '@/lib/feed';
@@ -66,39 +66,13 @@ function Section({
   );
 }
 
-function Link({
-  label,
-  url,
-  borderBottomColor,
-  accentColor,
-}: {
-  label: string;
-  url: string;
-  borderBottomColor: string;
-  accentColor: string;
-}) {
-  return (
-    <Pressable
-      onPress={() =>
-        void WebBrowser.openBrowserAsync(url, {
-          dismissButtonStyle: 'close',
-          enableBarCollapsing: true,
-        })
-      }
-      accessibilityRole="link"
-      style={[styles.row, { borderBottomColor }]}
-    >
-      <Text style={[styles.label, { color: accentColor }]}>{label}</Text>
-    </Pressable>
-  );
-}
-
 export default function SettingsScreen() {
   const theme = useTheme();
   const { settings, update, toggleCategory } = useSettings();
   const { resetReadHistory } = useReadHistory();
   const { cards, checkedAt } = useFeed();
   const [feedbackVisible, setFeedbackVisible] = useState(false);
+  const [privacyVisible, setPrivacyVisible] = useState(false);
   const [updatingNotifications, setUpdatingNotifications] = useState(false);
 
   const setNotifications = async (on: boolean) => {
@@ -273,12 +247,15 @@ export default function SettingsScreen() {
             <Text style={{ color: theme.accent, fontWeight: '600', fontSize: 15 }}>Reset</Text>
           </Pressable>
         </Row>
-        <Link
-          label="Privacy policy"
-          url={config.privacyUrl}
-          borderBottomColor={theme.border}
-          accentColor={theme.accent}
-        />
+        <Pressable
+          onPress={() => setPrivacyVisible(true)}
+          style={[styles.row, { borderBottomColor: theme.border }]}
+          accessibilityRole="button"
+          accessibilityLabel="Privacy policy"
+        >
+          <Text style={[styles.label, { color: theme.accent }]}>Privacy policy</Text>
+          <Ionicons name="shield-checkmark-outline" size={18} color={theme.accent} />
+        </Pressable>
         <Pressable
           onPress={() => setFeedbackVisible(true)}
           style={[styles.row, { borderBottomColor: theme.border }]}
@@ -297,6 +274,7 @@ export default function SettingsScreen() {
       </Text>
 
       <FeedbackModal visible={feedbackVisible} onClose={() => setFeedbackVisible(false)} />
+      <PrivacyModal visible={privacyVisible} onClose={() => setPrivacyVisible(false)} />
     </ScrollView>
   );
 }
