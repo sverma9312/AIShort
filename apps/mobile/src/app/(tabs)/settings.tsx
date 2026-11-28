@@ -93,13 +93,7 @@ export default function SettingsScreen() {
         await Linking.openURL(config.instagramUrl);
       }
     } else {
-      const appUrl = 'vnd.youtube://www.youtube.com/@aishortapp';
-      const canOpen = await Linking.canOpenURL(appUrl).catch(() => false);
-      if (canOpen) {
-        await Linking.openURL(appUrl).catch(() => Linking.openURL(config.youtubeUrl));
-      } else {
-        await Linking.openURL(config.youtubeUrl);
-      }
+      await Linking.openURL(config.youtubeUrl).catch(() => {});
     }
   };
 
@@ -184,32 +178,6 @@ export default function SettingsScreen() {
               </Pressable>
             );
           })}
-        </View>
-      </Section>
-
-      <Section title="FOLLOW US" mutedColor={theme.muted} cardColor={theme.card}>
-        <View style={styles.socialRow}>
-          <Text style={[styles.socialText, { color: theme.text }]}>Follow us on social media</Text>
-          <View style={styles.socialIcons}>
-            <Pressable
-              onPress={() => void openSocial('instagram')}
-              style={[styles.socialButton, { backgroundColor: theme.chip }]}
-              accessibilityRole="link"
-              accessibilityLabel="Follow AIShort on Instagram"
-              testID="social-instagram"
-            >
-              <Ionicons name="logo-instagram" size={20} color="#E1306C" />
-            </Pressable>
-            <Pressable
-              onPress={() => void openSocial('youtube')}
-              style={[styles.socialButton, { backgroundColor: theme.chip }]}
-              accessibilityRole="link"
-              accessibilityLabel="Follow AIShort on YouTube Shorts"
-              testID="social-youtube"
-            >
-              <Ionicons name="logo-youtube" size={20} color="#FF0000" />
-            </Pressable>
-          </View>
         </View>
       </Section>
 
@@ -321,6 +289,32 @@ export default function SettingsScreen() {
         </Pressable>
       </Section>
 
+      <Section title="FOLLOW US" mutedColor={theme.muted} cardColor={theme.card}>
+        <View style={styles.socialRow}>
+          <Text style={[styles.socialText, { color: theme.text }]}>Follow us on social media</Text>
+          <View style={styles.socialIcons}>
+            <Pressable
+              onPress={() => void openSocial('instagram')}
+              style={[styles.socialButton, { backgroundColor: theme.chip }]}
+              accessibilityRole="link"
+              accessibilityLabel="Follow AIShort on Instagram"
+              testID="social-instagram"
+            >
+              <Ionicons name="logo-instagram" size={20} color="#E1306C" />
+            </Pressable>
+            <Pressable
+              onPress={() => void openSocial('youtube')}
+              style={[styles.socialButton, { backgroundColor: theme.chip }]}
+              accessibilityRole="link"
+              accessibilityLabel="Follow AIShort on YouTube Shorts"
+              testID="social-youtube"
+            >
+              <Ionicons name="logo-youtube" size={20} color="#FF0000" />
+            </Pressable>
+          </View>
+        </View>
+      </Section>
+
       <Text style={[styles.footer, { color: theme.muted }]}>
         Version {Constants.expoConfig?.version ?? '?'}
         {checkedAt ? ` · Feed checked ${relativeTime(checkedAt)}` : ''}
@@ -334,7 +328,7 @@ export default function SettingsScreen() {
 }
 
 const styles = StyleSheet.create({
-  content: { padding: 16, gap: 20 },
+  content: { padding: 16, paddingBottom: 36, gap: 20 },
   section: { gap: 8 },
   sectionTitle: { fontSize: 12, fontWeight: '600', letterSpacing: 0.5, marginLeft: 4 },
   card: { borderRadius: 12, overflow: 'hidden' },

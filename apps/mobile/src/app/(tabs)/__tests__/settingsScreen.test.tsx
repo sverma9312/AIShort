@@ -98,7 +98,6 @@ describe('SettingsScreen - Social Media Links', () => {
   });
 
   it('handles clicking YouTube link', async () => {
-    const canOpenSpy = jest.spyOn(Linking, 'canOpenURL').mockResolvedValue(false);
     const openSpy = jest.spyOn(Linking, 'openURL').mockResolvedValue(true as never);
 
     const { getByTestId } = await render(<SettingsScreen />);
@@ -107,7 +106,6 @@ describe('SettingsScreen - Social Media Links', () => {
     fireEvent.press(ytBtn);
 
     await waitFor(() => {
-      expect(canOpenSpy).toHaveBeenCalledWith('vnd.youtube://www.youtube.com/@aishortapp');
       expect(openSpy).toHaveBeenCalledWith('https://www.youtube.com/@aishortapp');
     });
   });
