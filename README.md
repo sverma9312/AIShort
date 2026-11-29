@@ -56,4 +56,3 @@ See [CONTRIBUTING.md](CONTRIBUTING.md) for branching, commit conventions and the
 Copyright © 2026 Saurabh Verma. All rights reserved.
 
 This repository, source code, and application are proprietary and confidential. Unauthorized copying, cloning, reproduction, distribution, or rebuilding of this project or any of its components, via any medium, is strictly prohibited without prior written permission.
-
