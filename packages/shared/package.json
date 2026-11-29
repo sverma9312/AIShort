@@ -3,7 +3,7 @@
   "version": "0.0.0",
   "private": true,
   "description": "Feed contract shared by the pipeline and the mobile app.",
-  "license": "MIT",
+  "license": "UNLICENSED",
   "type": "module",
   "exports": {
     ".": "./src/index.ts",

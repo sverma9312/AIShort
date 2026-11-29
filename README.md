@@ -51,10 +51,9 @@ pnpm check               # format check + lint + typecheck + tests
 
 See [CONTRIBUTING.md](CONTRIBUTING.md) for branching, commit conventions and the definition of done.
 
-## License
+## Copyright
 
-The **source code** is licensed under the [MIT License](LICENSE).
+Copyright © 2026 Saurabh Verma. All rights reserved.
 
-The MIT license does **not** cover news content: article text, images and trademarks belong to
-their respective publishers, and generated summaries in the published feed are not offered for
-reuse under this license.
+This repository, source code, and application are proprietary and confidential. Unauthorized copying, cloning, reproduction, distribution, or rebuilding of this project or any of its components, via any medium, is strictly prohibited without prior written permission.
+
