@@ -19,7 +19,7 @@ catalog:
   eslint: ^10.13.0
   eslint-config-prettier: ^10.1.8
   globals: ^17.13.0
-  prettier: ^3.9.10
+  prettier: ^3.10.1
   tsx: ^4.23.15
   # Held at 6.0.x: typescript-eslint supports TypeScript < 6.1.
   typescript: ~6.0.3
